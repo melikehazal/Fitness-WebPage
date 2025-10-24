@@ -1,0 +1,58 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="container home-page">
+    <div class="row  welcome-text">
+        <div class="col-md-12">
+            <h1 class="text-center">Welcome to the Fitness Challenge Platform</h1>
+            <p class="text-center">Select an option to get started</p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <a href="/ToDo" class="card text-center">
+                <div class="card-body">
+                    <h2>Create Challenge</h2>
+                    <p>Start a new challenge</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/ToDo2" class="card text-center">
+                <div class="card-body">
+                    <h2>Show Challenges</h2>
+                    <p>View existing challenges</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/ChallengeFeedback" class="card text-center">
+                <div class="card-body">
+                    <h2>Ratings</h2>
+                    <p>See challenge ratings</p>
+                </div>
+            </a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 offset-md-2">
+            <a href="/Ratings" class="card text-center">
+                <div class="card-body">
+                    <h2>Rating Table</h2>
+                    <p>View the rating table</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="/Profile" class="card text-center">
+                <div class="card-body">
+                    <h2>Joined Challenges</h2>
+                    <p>See your joined challenges</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>

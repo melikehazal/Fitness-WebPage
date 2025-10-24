@@ -1,0 +1,30 @@
+/* Arka plan resmi ve ana sayfa stili */
+body {
+    background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+  }
+ 
+  button
+  {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.25rem;
+      text-align: center;
+      border: none;
+      background-color: #2772c3;
+      color: #ffffff;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease-in-out;
+  }
+
+  button:hover {
+    background-color: #9a0308;
+  }
+  
+ 

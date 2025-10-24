@@ -1,0 +1,35 @@
+body {
+    background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+.home-page .welcome-text {
+    margin-top: 100px; 
+    margin-bottom: 30px; 
+}
+
+.home-page .card {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    margin: 20px 0;
+}
+
+.home-page .card:hover {
+    background-color: rgba(8, 8, 8, 0.2);
+    cursor: pointer;
+}
+
+.home-page .card h2 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.home-page .card p {
+    font-size: 1em;
+}
+a, a:hover, a:focus, a:active {
+    text-decoration: none;
+}

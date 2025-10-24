@@ -1,0 +1,126 @@
+﻿@page
+@model MyApp.Namespace.ToDoModel
+@{
+    ViewData["Title"] = "ToDo List";
+}
+
+<html>
+<head>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+        .container1 {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: rgba(3, 3, 3, 0.8); /* Semi-transparent background */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.25rem;
+            text-align: center;
+            border: none;
+            background-color: #2772c3;
+            color: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .btn:hover {
+            background-color: #9a0308;
+        }
+        .text-danger {
+            color: #dc3545;
+        }
+        label {
+            color: white; /* Change label color to white */
+        }
+    </style>
+
+      <script>
+        function showChallenges() {
+            document.getElementById('showChallenges').style.display = 'block';
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container1">
+        <h1>Create New Challenge</h1>
+
+    <form method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="form-group">
+            <label asp-for="NewChallenge.Title" class="control-label"></label>
+            <input asp-for="NewChallenge.Title" class="form-control" />
+            <span asp-validation-for="NewChallenge.Title" class="text-danger"></span>
+         </div>
+        <div class="form-group">
+            <label asp-for="NewChallenge.Instructions" class="control-label"></label>
+            <input asp-for="NewChallenge.Instructions" class="form-control" />
+            <span asp-validation-for="NewChallenge.Instructions" class="text-danger"></span>
+        </div>
+
+         <div class="form-group">
+            <label asp-for="NewChallenge.Category" class="control-label"></label>
+            <input asp-for="NewChallenge.Category" class="form-control" />
+        
+            <span asp-validation-for="NewChallenge.Category" class="text-danger"></span>
+         </div>
+
+    <div class="form-group">
+        <label asp-for="NewChallenge.Difficulty" class="control-label"></label>
+        <select asp-for="NewChallenge.Difficulty" class="control-label">
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+    
+        <span asp-validation-for="NewChallenge.Difficulty" class="text-danger"></span>
+    </div>
+
+
+        <div class="form-group">
+            <label asp-for="NewChallenge.StartDate" class="control-label"></label>
+        <input class="form-control" asp-for="NewChallenge.StartDate" type="date" />
+        </div>
+        <div class="form-group">
+            <label asp-for="NewChallenge.EndDate" class="control-label"></label>
+        <input class="form-control" asp-for="NewChallenge.EndDate" type="date" />
+        </div>
+        <div class="form-group">
+            <input type="submit" value="Create" class="btn btn-primary" />
+             <div id="showChallenges" style="display:none;"></div>
+        </div>
+    </form>
+@section Scripts {
+<partial name="_ValidationScriptsPartial" />
+}
+
+</body>
+</html>

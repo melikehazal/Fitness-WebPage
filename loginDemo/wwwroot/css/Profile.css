@@ -1,0 +1,37 @@
+body {
+    background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+h3 {
+    text-align:left;
+    font-size: 2em;
+    margin-top: 50px;
+    color: #f5f5f5;
+}
+
+.form-label, .form-control {
+    color: rgb(0, 0, 0);
+}
+
+.form-floating {
+    margin-bottom: 15px;
+}
+
+.btn-primary {
+    background-color: #09329b;
+    border-color: #0b16ac;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #ff6347;
+    border-color: #ff6347;
+}
+
+
+
+

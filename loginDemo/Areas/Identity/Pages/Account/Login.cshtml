@@ -1,0 +1,139 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Log in";
+     Layout = "_Layout";
+}
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+          
+        }
+        .container1 {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: rgba(5, 5, 5, 0.8); /* Semi-transparent background */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-floating {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .form-floating label {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            padding: 1rem;
+            pointer-events: none;
+            border: 1px solid transparent;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-floating input {
+            height: calc(3.5rem + 2px);
+            padding: 1rem 1rem 0.5rem;
+        }
+        .form-floating input:focus + label,
+        .form-floating input:not(:placeholder-shown) + label {
+            font-size: 75%;
+            transform: translateY(-0.75rem) translateX(0.15rem);
+            padding: 0.25rem;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.25rem;
+            text-align: center;
+            border: none;
+            background-color: #2772c3;
+            color: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .text-danger {
+            color: #dc3545;
+        }
+        .row {
+            display: flex;
+            justify-content: center;
+        }
+        .col-md-4 {
+            flex: 1;
+        }
+         .checkbox label {
+            color: white; /* Change text color to white */
+        }
+        .checkbox input {
+            accent-color: white; /* Change checkbox color to white */
+
+    </style>
+</head>
+
+<body>
+    <div class="container1">
+        <h1>@ViewData["Title"]</h1>
+
+        <div class="row">
+            <div class="col-md-4">
+                <section>
+                    <form id="account" method="post">
+                        <hr />
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                            <label asp-for="Input.Email" class="form-label">Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+                            <label asp-for="Input.Password" class="form-label">Password</label>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+                        <div class="checkbox mb-3">
+                            <label asp-for="Input.RememberMe" class="form-label">
+                                <input class="form-check-input" asp-for="Input.RememberMe" />
+                                @Html.DisplayNameFor(m => m.Input.RememberMe)
+                            </label>
+                        </div>
+                        <div>
+                            <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">Log in</button>
+                        </div>
+                        <div>
+                            <p>
+                                <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
+                            </p>
+                            <p>
+                                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
+                            </p>
+                            
+                        </div>
+                    </form>
+                </section>
+            </div>
+        
+         </div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+    </div>
+</body>

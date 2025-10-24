@@ -1,0 +1,92 @@
+@page
+@model MyApp.Pages.RatingsModel
+@{
+    ViewData["Title"] = "Ratings";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+        .container1 {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .table {
+            width: 100%;
+            margin-bottom: 1rem;
+            color: #fcfdff;
+        }
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            vertical-align: top;
+            border-top: 1px solid #dee2e6;
+        }
+        .table thead th {
+            vertical-align: bottom;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .table-hover tbody tr:hover {
+            color: #212529;
+            background-color: rgba(0, 0, 0, 0.075);
+        }
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .table th {
+            color: white;
+            background-color: #007bff;
+            border-color: #007bff;
+        }
+        .table td {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container1">
+        <h1>@ViewData["Title"]</h1>
+        <table class="table table-hover table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Challenge Title</th>
+                    <th scope="col">Username</th>
+                    <th scope="col">Rating</th>
+                    <th scope="col">Comments</th>
+                    <th scope="col">Date Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var feedback in Model.FeedbackList)
+            {
+                var challenge = Model.ChallengeList.FirstOrDefault(c => c.ChallengeId == feedback.ChallengeId);
+                <tr>
+                    <td>@challenge.Title</td>
+                    <td>@feedback.Username</td>
+                    <td>@feedback.Rating</td>
+                    <td>@feedback.Comments</td>
+                    <td>@feedback.DateSubmitted.ToShortDateString()</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

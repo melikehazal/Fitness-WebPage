@@ -1,0 +1,114 @@
+@page
+@model MyApp.Pages.ChallengeFeedbackModel
+@{
+    ViewData["Title"] = "Submit Feedback";
+}
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('/images/fitness-background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            margin: 0;
+            padding: 0;
+        }
+        .container1 {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: rgba(3, 3, 3, 0.8); /* Semi-transparent background */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            color: rgb(239, 234, 234);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            border: 1px solid #0d0d0d;
+            border-radius: 4px;
+            color: black;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.25rem;
+            text-align: center;
+            border: none;
+            background-color: #2772c3;
+            color: #ffffff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease-in-out;
+        }
+        .btn:hover {
+            background-color: #9a0308;
+        }
+        .text-danger {
+            color: #dc3545;
+        }
+        label {
+            color: rgb(237, 232, 232); /* Change label color to white */
+        }
+        .form-text {
+            color: #dfd8d8;
+        }
+        .form-control::placeholder {
+            color: #ddd;
+            text-size-adjust: 30px;
+        }
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .form-control option {
+            color: black; 
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+
+<body>
+    <div class="container1">
+        <h1>@ViewData["Title"]</h1>
+        <p>Please rate the challenge and leave your comments below.</p>
+        <form method="post">
+            <div class="form-group">
+                <label asp-for="Input.ChallengeId" class="control-label"></label>
+                <select asp-for="Input.ChallengeId" class="form-control">
+                    @foreach (var challenge in Model.ChallengeList)
+                    {
+                        <option value="@challenge.ChallengeId">@challenge.Title</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.ChallengeId" class="text-danger"></span>
+            </div>
+           <div class="form-group">
+                <label asp-for="Input.Rating" class="control-label">Rating</label>
+                <small class="form-text text-muted">Please give a rating between 1 and 5.</small>
+                <select asp-for="Input.Rating" class="form-control">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <option value="@i">@i</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.Rating" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Comments" class="control-label"></label>
+                <textarea asp-for="Input.Comments" class="form-control" placeholder="Enter your comments"></textarea>
+                <span asp-validation-for="Input.Comments" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        @section Scripts {
+            <partial name="_ValidationScriptsPartial" />
+        }
+</body>
